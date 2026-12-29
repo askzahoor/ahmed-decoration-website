@@ -1,9 +1,8 @@
 // ==========================================================================
 // Supabase Configuration
-// Replace the two values below with your Supabase Project URL & Anon Key
 // ==========================================================================
-const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';
-const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+const SUPABASE_URL = 'https://gozuayjhbcrnnbgpvjmi.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_dCSNHkbA5BOTA1IfsJ5x1g_SzyTUBFT';
 
 let supabaseClient = null;
 if (
