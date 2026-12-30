@@ -26,6 +26,20 @@ document.addEventListener('DOMContentLoaded', async () => {
       .select('*')
       .order('created_at', { ascending: false });
 
+    // Load latest 3 items into Home Page "Project Highlights"
+    const homeHighlightsGrid = document.getElementById('home-highlights-grid');
+    if (homeHighlightsGrid && mediaItems && mediaItems.length > 0) {
+      const latestThree = mediaItems.slice(0, 3);
+      homeHighlightsGrid.innerHTML = latestThree.map(item => `
+        <div class="media-card" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-md); overflow:hidden;">
+          ${item.media_type === 'video'
+            ? `<video src="${item.url}" controls style="width:100%; height:220px; object-fit:cover; background:#111;"></video>`
+            : `<img src="${item.url}" alt="${item.title || 'Project Highlight'}" style="width:100%; height:220px; object-fit:cover;">`}
+          ${item.title ? `<div style="padding:12px; font-weight:600; font-size:0.92rem;">${item.title}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
     if (mediaItems && mediaItems.length > 0) {
       categories.forEach(cat => {
         const section = document.getElementById(sectionIds[cat]);
